@@ -1,7 +1,19 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Car Road — IMPOSSIBLE</title>
-<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#0b1020;font-family:system-ui,Arial,sans-serif;color:#fff;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none}.ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:rgba(5,10,25,.35)}.hidden{display:none!important}h1{font-size:42px;margin:0;text-shadow:0 4px 0 #0008}.sub{font-size:18px;line-height:1.5}button{font-size:24px;font-weight:800;padding:16px 34px;border:0;border-radius:18px;background:#ffd400;color:#111;box-shadow:0 6px 0 #b79500}.score{position:fixed;top:12px;left:0;right:0;text-align:center;font-size:42px;font-weight:900;text-shadow:0 3px 0 #0009;pointer-events:none}.hud{position:fixed;top:62px;left:0;right:0;text-align:center;font-size:18px;font-weight:800;text-shadow:0 2px 0 #0009;pointer-events:none}.best{font-size:20px;font-weight:700}.lose{font-size:48px;font-weight:900;color:#ff4757;text-shadow:0 4px 0 #000}</style></head>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#0b1020;font-family:system-ui,Arial,sans-serif;color:#fff;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none}.ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:rgba(5,10,25,.35)}.hidden{display:none!important}h1{font-size:42px;margin:0;text-shadow:0 4px 0 #0008}.sub{font-size:18px;line-height:1.5}button{font-size:24px;font-weight:800;padding:16px 34px;border:0;border-radius:18px;background:#ffd400;color:#111;box-shadow:0 6px 0 #b79500}.score{position:fixed;top:12px;left:0;right:0;text-align:center;font-size:42px;font-weight:900;text-shadow:0 3px 0 #0009;pointer-events:none}.hud{position:fixed;top:62px;left:0;right:0;text-align:center;font-size:18px;font-weight:800;text-shadow:0 2px 0 #0009;pointer-events:none}.best{font-size:20px;font-weight:700}.lose{font-size:48px;font-weight:900;color:#ff4757;text-shadow:0 4px 0 #000}.ui{overflow-y:auto;justify-content:flex-start;padding-top:34px}.login{width:min(92vw,360px);background:rgba(0,0,0,.45);border:2px solid #ffffff55;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}.login b{font-size:18px}.login small{opacity:.85;line-height:1.4}.lbtn{font-size:19px;padding:14px 18px;border-radius:14px;color:#fff;box-shadow:0 5px 0 #0008;width:100%}.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}.num{background:#00a651}.guest{background:#37474f}.login input{font-size:18px;padding:13px;border-radius:12px;border:0;width:100%;text-align:center}.welcome{font-size:19px;font-weight:800;color:#ffd400;min-height:24px}.logout{font-size:15px;padding:9px 16px;background:#263238;color:#fff;box-shadow:none}</style></head>
 <body><canvas id="c"></canvas><div class="score" id="score">0</div><div class="hud" id="hud"></div>
-<div class="ui" id="menu"><h1>🏎️ CAR ROAD</h1><div class="sub">Car ROAD par chalegi!<br>TAP = JUMP • Dabaye rakho = UDO (fly)<br>Kaante / barrier ke upar se niklo<br>🪙 Coin lo • 🛡️ Shield bachayega<br><b>ENDLESS — koi end nahi!<br>IMPOSSIBLE — game kabhi pura nahi hoga!</b></div><button id="play">▶️ KHELO</button><div class="best" id="menuBest"></div></div>
+<div class="ui" id="menu"><h1>🏎️ CAR ROAD</h1><div class="sub">Car ROAD par chalegi!<br>TAP = JUMP • Dabaye rakho = UDO (fly)<br>Kaante / barrier ke upar se niklo<br>🪙 Coin lo • 🛡️ Shield bachayega<br><b>ENDLESS — koi end nahi!<br>IMPOSSIBLE — game kabhi pura nahi hoga!</b></div>
+<div class="welcome" id="welcome"></div>
+<button id="play">▶️ KHELO</button>
+<div class="login" id="loginBox"><b>🔐 LOGIN KARO</b>
+<button class="lbtn fb" data-login="Facebook">f &nbsp;Facebook se Login</button>
+<button class="lbtn ig" data-login="Instagram">📷 &nbsp;Instagram se Login</button>
+<button class="lbtn num" data-login="Number">📱 &nbsp;Number se Login</button>
+<div id="loginForm" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+<input id="loginInput" autocomplete="off">
+<button class="lbtn guest" id="loginSave">✅ Login Karo</button></div>
+<small>Password kabhi mat likho. Ye login sirf is phone me naam save karta hai.</small>
+<button class="logout hidden" id="logout">Logout / Naam Badlo</button></div>
+<div class="best" id="menuBest"></div></div>
 <div class="ui hidden" id="over"><div class="lose">YOU LOSE!</div><div class="best" id="final"></div><div class="best" id="newBest" style="color:#ffd400"></div><button id="again">🔁 PHIR KHELO</button></div>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H;
@@ -119,5 +131,26 @@ function frame(){requestAnimationFrame(frame);t++;
  if(flash&&state==='play'){x.fillStyle='#ffd400';x.font='900 24px system-ui';x.textAlign='center';x.fillText(flash,W/2,112);if(t%90===0)flash=''}
  if(state==='play'){x.fillStyle='#ffffffdd';x.font='700 16px system-ui';x.textAlign='center';x.fillText(car.ground?'TAP = JUMP!':'Dabaye rakho = UDO 🔥',W/2,H-26)}
 }
+
+// Login: local name save only, no password, guest play always available
+let loginType='';
+function showLogin(){try{let l=JSON.parse(localStorage.getItem('carRoadLogin')||'null');
+ if(l&&l.name){$('welcome').textContent='👋 Namaste, '+l.name+' ('+l.type+')';$('logout').classList.remove('hidden')}
+ else{$('welcome').textContent='Guest mode — bina login bhi khel sakte ho';$('logout').classList.add('hidden')}}catch(e){}}
+document.querySelectorAll('[data-login]').forEach(b=>{b.onclick=e=>{e.stopPropagation();loginType=b.dataset.login;
+ $('loginForm').classList.remove('hidden');let inp=$('loginInput');
+ inp.value='';inp.inputMode=loginType==='Number'?'tel':'text';
+ inp.placeholder=loginType==='Facebook'?'Apna Facebook naam likho':loginType==='Instagram'?'Apna Instagram username likho':'Apna mobile number likho';
+ inp.focus()}});
+$('loginInput').addEventListener('pointerdown',e=>e.stopPropagation());
+$('loginInput').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('loginSave').click()});
+$('loginSave').onclick=e=>{e.stopPropagation();let v=$('loginInput').value.trim();
+ if(loginType==='Number'){let d=v.replace(/\D/g,'');if(d.length<10){alert('Sahi 10 number wala mobile number likho');return}
+  v='******'+d.slice(-4)} // pura number save nahi karte
+ else if(!v){alert('Naam likho');return}
+ localStorage.setItem('carRoadLogin',JSON.stringify({type:loginType,name:v.slice(0,30)}));
+ $('loginForm').classList.add('hidden');showLogin();alert('✅ Login ho gaya: '+v)};
+$('logout').onclick=e=>{e.stopPropagation();localStorage.removeItem('carRoadLogin');showLogin()};
+showLogin();
 $('menuBest').textContent=best?('🏆 Best Score: '+best):'';reset();frame();
 </script></body></html>
