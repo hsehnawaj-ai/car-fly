@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Car Road — IMPOSSIBLE</title>
-<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#0b1020;font-family:system-ui,Arial,sans-serif;color:#fff;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none}.ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:rgba(5,10,25,.35)}.hidden{display:none!important}h1{font-size:42px;margin:0;text-shadow:0 4px 0 #0008}.sub{font-size:18px;line-height:1.5}button{font-size:24px;font-weight:800;padding:16px 34px;border:0;border-radius:18px;background:#ffd400;color:#111;box-shadow:0 6px 0 #b79500}.score{position:fixed;top:12px;left:0;right:0;text-align:center;font-size:42px;font-weight:900;text-shadow:0 3px 0 #0009;pointer-events:none}.hud{position:fixed;top:62px;left:0;right:0;text-align:center;font-size:18px;font-weight:800;text-shadow:0 2px 0 #0009;pointer-events:none}.best{font-size:20px;font-weight:700}.lose{font-size:48px;font-weight:900;color:#ff4757;text-shadow:0 4px 0 #000}.ui{overflow-y:auto;justify-content:flex-start;padding-top:34px}.login{width:min(92vw,360px);background:rgba(0,0,0,.45);border:2px solid #ffffff55;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}.login b{font-size:18px}.login small{opacity:.85;line-height:1.4}.lbtn{font-size:19px;padding:14px 18px;border-radius:14px;color:#fff;box-shadow:0 5px 0 #0008;width:100%}.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}.num{background:#00a651}.guest{background:#37474f}.login input{font-size:18px;padding:13px;border-radius:12px;border:0;width:100%;text-align:center}.welcome{font-size:19px;font-weight:800;color:#ffd400;min-height:24px}.logout{font-size:15px;padding:9px 16px;background:#263238;color:#fff;box-shadow:none}</style></head>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#0b1020;font-family:system-ui,Arial,sans-serif;color:#fff;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none}.ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:rgba(5,10,25,.35)}.hidden{display:none!important}h1{font-size:38px;margin:0;text-shadow:0 4px 0 #0008}.sub{font-size:17px;line-height:1.45}button{font-size:24px;font-weight:800;padding:16px 34px;border:0;border-radius:18px;background:#ffd400;color:#111;box-shadow:0 6px 0 #b79500}.score{position:fixed;top:8px;left:0;right:0;text-align:center;font-size:34px;font-weight:900;text-shadow:0 3px 0 #0009;pointer-events:none}.hud{position:fixed;top:48px;left:0;right:0;text-align:center;font-size:15px;font-weight:800;text-shadow:0 2px 0 #0009;pointer-events:none}.best{font-size:20px;font-weight:700}.lose{font-size:48px;font-weight:900;color:#ff4757;text-shadow:0 4px 0 #000}.ui{overflow-y:auto;justify-content:flex-start;padding-top:118px;gap:12px}.login{width:min(92vw,360px);background:rgba(0,0,0,.45);border:2px solid #ffffff55;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}.login b{font-size:18px}.login small{opacity:.85;line-height:1.4}.lbtn{font-size:19px;padding:14px 18px;border-radius:14px;color:#fff;box-shadow:0 5px 0 #0008;width:100%}.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}.num{background:#00a651}.guest{background:#37474f}.login input{font-size:18px;padding:13px;border-radius:12px;border:0;width:100%;text-align:center}.welcome{font-size:19px;font-weight:800;color:#ffd400;min-height:24px}.logout{font-size:15px;padding:9px 16px;background:#263238;color:#fff;box-shadow:none}</style></head>
 <body><canvas id="c"></canvas><div class="score" id="score">0</div><div class="hud" id="hud"></div>
-<div class="ui" id="menu"><h1>🏎️ CAR ROAD</h1><div class="sub">Car ROAD par chalegi!<br>TAP = JUMP • Dabaye rakho = UDO (fly)<br>Kaante / barrier ke upar se niklo<br>☠️ Upar kaante hain — zyada upar ude to OUT!<br>🕳️ Road kati hui hai — GAP ke upar se jump/fly karo, gap me gire to khatam!<br>🪙 Coin lo • 🛡️ Shield bachayega<br><b>ENDLESS — koi end nahi!<br>IMPOSSIBLE — game kabhi pura nahi hoga!</b></div>
+<div class="ui" id="menu"><h1>🏎️ CAR ROAD</h1><div class="sub">TAP = JUMP • Dabaye rakho = UDO<br>☠️ Upar kaante — zyada upar ude to OUT!<br>🕳️ Neeche GAP — usme gire to khatam!<br><b>ENDLESS IMPOSSIBLE — koi end nahi!</b></div>
 <div class="welcome" id="welcome"></div>
 <button id="play">▶️ KHELO</button>
 <div class="login" id="loginBox"><b>🔐 LOGIN KARO</b>
@@ -34,7 +34,7 @@ function spawn(px){let L=lvl(),r=Math.random();
  if(Math.random()<0.8)items.push({x:px+w/2,y:type==='gap'?roadTop()-95-Math.random()*40:roadTop()-h-70-Math.random()*60,type:Math.random()<0.16?'shield':'coin',got:false})}
 function start(){reset();state='play';$('menu').classList.add('hidden');$('over').classList.add('hidden')}
 function lose(reason){if(reason!=='gap'&&shield>0){shield--;shake=16;flash='🛡️ SHIELD NE BACHAYA!';
-  if(reason==='ceiling'){car.y=120;car.vy=9;car.ground=false}else{obs=obs.filter(o=>o.x>car.x+180);car.vy=-11}return}
+  if(reason==='ceiling'){car.y=ceilingTip()+78;car.vy=9;car.ground=false}else{obs=obs.filter(o=>o.x>car.x+180);car.vy=-11}return}
  state='over';shake=14;let nb=false,s=Math.floor(score);if(s>best){best=s;localStorage.setItem('carRoadBest',best);nb=true}
  $('reason').textContent=reason==='ceiling'?'☠️ Upar ke kaanton se OUT ho gaye!':reason==='gap'?'🕳️ Road ke gap me gir gaye!':'💥 Kaante / barrier se takra gaye!';
  $('final').textContent='Score: '+s+' • Level: '+level+' • 🪙 '+coins+' • Best: '+best;
@@ -48,13 +48,16 @@ addEventListener('keyup',e=>{if(e.code==='Space')hold=false});
 function spikeRow(px,py,w,h){x.fillStyle='#eceff1';x.strokeStyle='#546e7a';x.lineWidth=2;let n=Math.max(3,Math.round(w/18));
  for(let i=0;i<n;i++){let sx=px+i*(w/n);x.beginPath();x.moveTo(sx,py);x.lineTo(sx+w/n/2,py-h);x.lineTo(sx+w/n,py);x.closePath();x.fill();x.stroke()}}
 function overGap(cx){return obs.some(o=>o.type==='gap'&&cx>o.x+14&&cx<o.x+o.w-14)}
-function drawCeiling(){ // upar kaante — zyada upar ude to OUT
- x.fillStyle='#1a0000';x.fillRect(0,0,W,20);
- x.fillStyle='#b71c1c';x.fillRect(0,20,W,6);
- let off=-(dist%36);x.fillStyle='#eceff1';x.strokeStyle='#546e7a';x.lineWidth=2;
- for(let px=off-36;px<W+36;px+=36){x.beginPath();x.moveTo(px,26);x.lineTo(px+18,58);x.lineTo(px+36,26);x.closePath();x.fill();x.stroke()}
- x.fillStyle='#ff5252';x.font='900 13px system-ui';x.textAlign='center';
- if(state==='play')x.fillText('☠️ UPAR KAANTE — ZYADA UPAR MAT UDO!',W/2,76)}
+function ceilingTip(){ // kaante kitne neeche tak: level/score badhe to aur neeche + beech-beech me neeche jhukte hain
+ let sink=(level-1)*9+(score>=20?Math.min(38,(score-20)*2.2):0);
+ let pulse=state==='play'?Math.max(0,Math.sin(t*0.028))*22:0;
+ return Math.min(168,88+sink+pulse)}
+function drawCeiling(){ // upar kaante — zyada upar ude to OUT (simple: koi text nahi, sirf kaante)
+ let tip=ceilingTip();
+ x.fillStyle='#1a0000';x.fillRect(0,0,W,26);
+ x.fillStyle='#b71c1c';x.fillRect(0,26,W,6);
+ let off=-(dist%30);x.fillStyle='#eceff1';x.strokeStyle='#546e7a';x.lineWidth=2;
+ for(let px=off-30;px<W+30;px+=30){x.beginPath();x.moveTo(px,32);x.lineTo(px+15,tip);x.lineTo(px+30,32);x.closePath();x.fill();x.stroke()}}
 function drawObs(o){if(o.type==='gap')return;let ry=roadTop();
  if(o.type==='spikes'||o.type==='double'){x.fillStyle='#263238';x.fillRect(o.x,ry-12,o.w,12);spikeRow(o.x,ry-10,o.w,o.h)}
  else{ // barrier / tall block with stripes + spikes on top
@@ -92,7 +95,7 @@ function drawCar(){x.save();x.translate(car.x,car.y);x.rotate(car.rot);x.scale(1
 function drawScene(speed){let ry=roadTop();
  x.fillStyle='#ffffff22';for(let i=0;i<7;i++){let mx=((i*220-dist*0.25)%(W+240)+W+240)%(W+240)-120;x.beginPath();x.moveTo(mx,ry);x.lineTo(mx+90,ry-130-(i%3)*35);x.lineTo(mx+180,ry);x.fill()}
  x.fillStyle='#0d1530';for(let i=0;i<12;i++){let bx=((i*110-dist*0.55)%(W+140)+W+140)%(W+140)-70,bh=55+(i*37)%95;x.fillRect(bx,ry-bh,72,bh);x.fillStyle='#ffd400';for(let wy=0;wy<4;wy++)for(let wx=0;wx<3;wx++)if((i+wy+wx)%2)x.fillRect(bx+10+wx*20,ry-bh+10+wy*20,7,9);x.fillStyle='#0d1530'}
- x.fillStyle='#ffffff55';for(let i=0;i<5;i++){let cx=((i*280-dist*0.4)%(W+220)+W+220)%(W+220)-110,cy=55+(i*43)%100;x.beginPath();x.ellipse(cx,cy,52,17,0,0,7);x.ellipse(cx+34,cy+5,38,13,0,0,7);x.fill()}
+ x.fillStyle='#ffffff55';for(let i=0;i<5;i++){let cx=((i*280-dist*0.4)%(W+220)+W+220)%(W+220)-110,cy=185+(i*43)%80;x.beginPath();x.ellipse(cx,cy,52,17,0,0,7);x.ellipse(cx+34,cy+5,38,13,0,0,7);x.fill()}
  // street lights (behind road edge)
  for(let i=0;i<W/210+2;i++){let lx=((i*210-dist)%(W+420)+W+420)%(W+420)-210;x.strokeStyle='#263238';x.lineWidth=6;x.beginPath();x.moveTo(lx,ry);x.lineTo(lx,ry-105);x.lineTo(lx+36,ry-105);x.stroke();x.fillStyle='#fff59d';x.shadowColor='#ffd400';x.shadowBlur=18;x.beginPath();x.arc(lx+40,ry-103,8,0,7);x.fill();x.shadowBlur=0}
  // ROAD car chalegi ispar — beech me kati hui (GAP), gap me gire to khatam
@@ -140,7 +143,7 @@ function frame(){requestAnimationFrame(frame);t++;
    if(car.y>=groundY()&&!gapHere){car.y=groundY();car.vy=0;car.ground=true;for(let i=0;i<8;i++)dust.push({x:car.x-30+Math.random()*50,y:roadTop()+6,vx:-2-Math.random()*3,vy:-Math.random()*2,r:4+Math.random()*6})}
    if(gapHere&&car.y>roadTop()+55){lose('gap')}} // gap me gir gayi — khatam, shield bhi nahi bachayega
   else if(hold){car.vy=-6;car.ground=false} // dabaye rakho to udti rahe
-  if(state==='play'&&car.y-46<=58){lose('ceiling')} // upar kaanton ko chhua — OUT
+  if(state==='play'&&car.y-46<=ceilingTip()){lose('ceiling')} // upar kaanton ko chhua — OUT
   car.rot=car.ground?0:Math.max(-.34,Math.min(.42,car.vy*0.032));
   if(car.ground&&t%5===0)dust.push({x:car.x-52,y:roadTop()+8,vx:-3-Math.random()*2,vy:-Math.random()*1.5,r:3+Math.random()*5});
   score+=0.035+level*0.007;
@@ -163,7 +166,7 @@ function frame(){requestAnimationFrame(frame);t++;
  for(let d of dust){d.x+=d.vx;d.y+=d.vy;x.fillStyle='#ffffff66';x.beginPath();x.arc(d.x,d.y,d.r,0,7);x.fill()}
  dust=dust.filter(d=>d.x>-30);
  drawCar();x.restore();
- if(flash&&state==='play'){x.fillStyle='#ffd400';x.font='900 24px system-ui';x.textAlign='center';x.fillText(flash,W/2,112);if(t%90===0)flash=''}
+ if(flash&&state==='play'){x.fillStyle='#ffd400';x.font='900 24px system-ui';x.textAlign='center';x.fillText(flash,W/2,196);if(t%90===0)flash=''}
  if(state==='play'){x.fillStyle='#ffffffdd';x.font='700 16px system-ui';x.textAlign='center';x.fillText(car.ground?'TAP = JUMP!':'Dabaye rakho = UDO 🔥',W/2,H-26)}
 }
 
