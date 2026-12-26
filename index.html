@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Car Fly — TAP TO FLY</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#0b1020;font-family:system-ui,Arial,sans-serif;color:#fff;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none}.ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:rgba(5,10,25,.35)}.hidden{display:none!important}h1{font-size:42px;margin:0;text-shadow:0 4px 0 #0008}.sub{font-size:18px;opacity:.95}button{font-size:24px;font-weight:800;padding:16px 34px;border:0;border-radius:18px;background:#ffd400;color:#111;box-shadow:0 6px 0 #b79500}button:active{transform:translateY(3px)}.score{position:fixed;top:14px;left:0;right:0;text-align:center;font-size:44px;font-weight:900;text-shadow:0 3px 0 #0009;pointer-events:none}.best{font-size:20px;font-weight:700}.lose{font-size:48px;font-weight:900;color:#ff4757;text-shadow:0 4px 0 #000}</style></head>
+<body><canvas id="c"></canvas><div class="score" id="score">0</div>
+<div class="ui" id="menu"><h1>🚗 CAR FLY</h1><div class="sub">TAP TO FLY<br>Screen dabaye rakho = car upar<br>Chhodo = car neeche<br>Kaanton (spikes) se bacho!</div><button id="play">▶️ KHELO</button><div class="best" id="menuBest"></div></div>
+<div class="ui hidden" id="over"><div class="lose">YOU LOSE!</div><div class="best" id="final"></div><div class="best" id="newBest" style="color:#ffd400"></div><button id="again">🔁 PHIR KHELO</button></div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
+function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
+let state='menu',hold=false,score=0,best=+(localStorage.getItem('carFlyBest')||0),t=0,shake=0;
+let car={x:0,y:0,vy:0,rot:0},bars=[],stars=[];
+for(let i=0;i<70;i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()*2+1});
+const $=id=>document.getElementById(id);
+function reset(){car={x:W*0.28,y:H*0.5,vy:0,rot:0};bars=[];score=0;t=0;spawn(W+80);spawn(W+80+Math.max(260,W*0.55));$('score').textContent=0}
+function spawn(px){let gap=Math.max(190,H*0.34),cy=H*(0.3+Math.random()*0.4);bars.push({x:px,cy,gap,w:54,passed:false})}
+function start(){reset();state='play';$('menu').classList.add('hidden');$('over').classList.add('hidden')}
+function lose(){state='over';shake=14;let nb=false;if(Math.floor(score)>best){best=Math.floor(score);localStorage.setItem('carFlyBest',best);nb=true}$('final').textContent='Score: '+Math.floor(score)+'  •  Best: '+best;$('newBest').textContent=nb?'🏆 NEW BEST!':'';$('over').classList.remove('hidden')}
+$('play').onclick=e=>{e.stopPropagation();start()};$('again').onclick=e=>{e.stopPropagation();start()};
+function down(e){if(state==='play')hold=true}function up(){hold=false}
+addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(state!=='play')start();else hold=true}});
+addEventListener('keyup',e=>{if(e.code==='Space')hold=false});
+function spikes(px,py,w,h,downward){x.fillStyle='#cfd8dc';x.strokeStyle='#607d8b';let n=Math.max(3,Math.round(w/18));for(let i=0;i<n;i++){let sx=px+i*(w/n);x.beginPath();if(downward){x.moveTo(sx,py);x.lineTo(sx+w/n/2,py+h);x.lineTo(sx+w/n,py)}else{x.moveTo(sx,py+h);x.lineTo(sx+w/n/2,py);x.lineTo(sx+w/n,py+h)}x.closePath();x.fill();x.stroke()}}
+function drawCar(){x.save();x.translate(car.x,car.y);x.rotate(car.rot);
+ // jets
+ if(hold&&state==='play'){for(let j of[-16,14]){let f=26+Math.random()*22;x.fillStyle='#ff9800';x.beginPath();x.moveTo(-34,j-6);x.lineTo(-34-f,j);x.lineTo(-34,j+6);x.fill();x.fillStyle='#ffeb3b';x.beginPath();x.moveTo(-34,j-3);x.lineTo(-34-f*0.6,j);x.lineTo(-34,j+3);x.fill()}}
+ // body white car
+ x.fillStyle='#fff';x.strokeStyle='#263238';x.lineWidth=3;
+ x.beginPath();x.roundRect(-38,-14,76,28,10);x.fill();x.stroke();
+ x.beginPath();x.roundRect(-20,-30,42,22,9);x.fill();x.stroke();
+ x.fillStyle='#81d4fa';x.fillRect(-14,-26,15,14);x.fillRect(4,-26,14,14);
+ x.fillStyle='#ffd400';x.beginPath();x.arc(34,-2,5,0,7);x.fill();
+ x.fillStyle='#e53935';x.fillRect(-38,-6,5,8);
+ for(let wx of[-22,22]){x.fillStyle='#111';x.beginPath();x.arc(wx,15,10,0,7);x.fill();x.fillStyle='#eceff1';x.beginPath();x.arc(wx,15,4.5,0,7);x.fill()}
+ x.restore()}
+function frame(){requestAnimationFrame(frame);t++;
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a237e');g.addColorStop(.6,'#283593');g.addColorStop(1,'#4a148c');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.save();if(shake>0){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake--}
+ x.fillStyle='#fff';for(let s of stars){let sx=((s.x*W - t*(state==='play'?1.2:0.3))%W+W)%W;x.globalAlpha=.7;x.fillRect(sx,s.y*H,s.s,s.s)}x.globalAlpha=1;
+ // ground/ceiling spike strips
+ spikes(0,0,W,26,true);spikes(0,H-26,W,26,false);
+ if(state==='play'){
+   car.vy+=hold?-0.55:0.45;car.vy=Math.max(-7.5,Math.min(8,car.vy));car.y+=car.vy;car.rot=Math.max(-.35,Math.min(.45,car.vy*0.045));
+   score+=0.045;$('score').textContent=Math.floor(score);
+   let speed=3.4+Math.min(2.6,score/45);
+   for(let b of bars){b.x-=speed;if(!b.passed&&b.x+b.w<car.x-38){b.passed=true;score+=1}}
+   bars=bars.filter(b=>b.x>-90);
+   if(bars.length&&bars[bars.length-1].x<W-Math.max(250,W*0.5))spawn(W+60);
+   // collision
+   if(car.y<48||car.y>H-48)lose();
+   for(let b of bars){let topH=b.cy-b.gap/2,botY=b.cy+b.gap/2;
+     if(car.x+34>b.x&&car.x-34<b.x+b.w&&(car.y-24<topH||car.y+24>botY))lose()}
+ } else {car.x=W*0.28;car.y=H*0.5+Math.sin(t*0.05)*10;car.rot=Math.sin(t*0.05)*0.06}
+ for(let b of bars){let topH=b.cy-b.gap/2,botY=b.cy+b.gap/2;
+   x.fillStyle='#37474f';x.fillRect(b.x,0,b.w,topH);x.fillRect(b.x,botY,b.w,H-botY);
+   x.fillStyle='#ffd400';x.fillRect(b.x,topH-8,b.w,8);x.fillRect(b.x,botY,b.w,8);
+   spikes(b.x,topH,b.w,26,true);spikes(b.x,botY-26,b.w,26,false)}
+ drawCar();x.restore();
+ if(state==='play'){x.fillStyle='#ffffffcc';x.font='700 16px system-ui';x.textAlign='center';x.fillText(hold?'🔥 UPAR!':'Dabaye rakho = UPAR',W/2,H-42)}
+}
+$('menuBest').textContent=best?('🏆 Best Score: '+best):'';reset();frame();
+</script></body></html>
