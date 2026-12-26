@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Car Road — IMPOSSIBLE</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#0b1020;font-family:system-ui,Arial,sans-serif;color:#fff;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none}.ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:rgba(5,10,25,.35)}.hidden{display:none!important}h1{font-size:42px;margin:0;text-shadow:0 4px 0 #0008}.sub{font-size:18px;line-height:1.5}button{font-size:24px;font-weight:800;padding:16px 34px;border:0;border-radius:18px;background:#ffd400;color:#111;box-shadow:0 6px 0 #b79500}.score{position:fixed;top:12px;left:0;right:0;text-align:center;font-size:42px;font-weight:900;text-shadow:0 3px 0 #0009;pointer-events:none}.hud{position:fixed;top:62px;left:0;right:0;text-align:center;font-size:18px;font-weight:800;text-shadow:0 2px 0 #0009;pointer-events:none}.best{font-size:20px;font-weight:700}.lose{font-size:48px;font-weight:900;color:#ff4757;text-shadow:0 4px 0 #000}.ui{overflow-y:auto;justify-content:flex-start;padding-top:34px}.login{width:min(92vw,360px);background:rgba(0,0,0,.45);border:2px solid #ffffff55;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}.login b{font-size:18px}.login small{opacity:.85;line-height:1.4}.lbtn{font-size:19px;padding:14px 18px;border-radius:14px;color:#fff;box-shadow:0 5px 0 #0008;width:100%}.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}.num{background:#00a651}.guest{background:#37474f}.login input{font-size:18px;padding:13px;border-radius:12px;border:0;width:100%;text-align:center}.welcome{font-size:19px;font-weight:800;color:#ffd400;min-height:24px}.logout{font-size:15px;padding:9px 16px;background:#263238;color:#fff;box-shadow:none}</style></head>
 <body><canvas id="c"></canvas><div class="score" id="score">0</div><div class="hud" id="hud"></div>
-<div class="ui" id="menu"><h1>🏎️ CAR ROAD</h1><div class="sub">Car ROAD par chalegi!<br>TAP = JUMP • Dabaye rakho = UDO (fly)<br>Kaante / barrier ke upar se niklo<br>🪙 Coin lo • 🛡️ Shield bachayega<br><b>ENDLESS — koi end nahi!<br>IMPOSSIBLE — game kabhi pura nahi hoga!</b></div>
+<div class="ui" id="menu"><h1>🏎️ CAR ROAD</h1><div class="sub">Car ROAD par chalegi!<br>TAP = JUMP • Dabaye rakho = UDO (fly)<br>Kaante / barrier ke upar se niklo<br>☠️ Upar kaante hain — zyada upar ude to OUT!<br>🕳️ Road kati hui hai — GAP ke upar se jump/fly karo, gap me gire to khatam!<br>🪙 Coin lo • 🛡️ Shield bachayega<br><b>ENDLESS — koi end nahi!<br>IMPOSSIBLE — game kabhi pura nahi hoga!</b></div>
 <div class="welcome" id="welcome"></div>
 <button id="play">▶️ KHELO</button>
 <div class="login" id="loginBox"><b>🔐 LOGIN KARO</b>
@@ -14,7 +14,7 @@
 <small>Password kabhi mat likho. Ye login sirf is phone me naam save karta hai.</small>
 <button class="logout hidden" id="logout">Logout / Naam Badlo</button></div>
 <div class="best" id="menuBest"></div></div>
-<div class="ui hidden" id="over"><div class="lose">YOU LOSE!</div><div class="best" id="final"></div><div class="best" id="newBest" style="color:#ffd400"></div><button id="again">🔁 PHIR KHELO</button></div>
+<div class="ui hidden" id="over"><div class="lose">YOU LOSE!</div><div class="best" id="reason" style="color:#ffcc80"></div><div class="best" id="final"></div><div class="best" id="newBest" style="color:#ffd400"></div><button id="again">🔁 PHIR KHELO</button></div>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H;
 function rs(){let d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}addEventListener('resize',rs);rs();
@@ -27,14 +27,16 @@ for(let i=0;i<80;i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()
 function lvl(){return score<5?1:score<10?2:score<15?3:score<20?4:score<30?5:6}
 function reset(){car={x:Math.max(90,W*0.24),y:groundY(),vy:0,rot:0,ground:true};obs=[];items=[];dust=[];score=0;coins=0;shield=0;level=1;dist=0;spawn(W+220)}
 function spawn(px){let L=lvl(),r=Math.random();
- let type=r<0.4?'spikes':r<0.65?'barrier':r<0.85?'double':'tall';
- let w=type==='double'?110:type==='spikes'?78:52;
- let h=type==='tall'?105+L*10:type==='barrier'?72+L*7:type==='double'?52:46;
+ let type=r<0.30?'gap':r<0.55?'spikes':r<0.75?'barrier':r<0.90?'double':'tall';
+ let w=type==='gap'?Math.min(280,150+L*18+(score>20?30:0)):type==='double'?110:type==='spikes'?78:52;
+ let h=type==='gap'?0:type==='tall'?105+L*10:type==='barrier'?72+L*7:type==='double'?52:46;
  obs.push({x:px,w,h,type,passed:false});
- if(Math.random()<0.8)items.push({x:px+w/2,y:roadTop()-h-70-Math.random()*60,type:Math.random()<0.16?'shield':'coin',got:false})}
+ if(Math.random()<0.8)items.push({x:px+w/2,y:type==='gap'?roadTop()-95-Math.random()*40:roadTop()-h-70-Math.random()*60,type:Math.random()<0.16?'shield':'coin',got:false})}
 function start(){reset();state='play';$('menu').classList.add('hidden');$('over').classList.add('hidden')}
-function lose(){if(shield>0){shield--;shake=16;flash='🛡️ SHIELD NE BACHAYA!';obs=obs.filter(o=>o.x>car.x+180);car.vy=-11;return}
+function lose(reason){if(reason!=='gap'&&shield>0){shield--;shake=16;flash='🛡️ SHIELD NE BACHAYA!';
+  if(reason==='ceiling'){car.y=120;car.vy=9;car.ground=false}else{obs=obs.filter(o=>o.x>car.x+180);car.vy=-11}return}
  state='over';shake=14;let nb=false,s=Math.floor(score);if(s>best){best=s;localStorage.setItem('carRoadBest',best);nb=true}
+ $('reason').textContent=reason==='ceiling'?'☠️ Upar ke kaanton se OUT ho gaye!':reason==='gap'?'🕳️ Road ke gap me gir gaye!':'💥 Kaante / barrier se takra gaye!';
  $('final').textContent='Score: '+s+' • Level: '+level+' • 🪙 '+coins+' • Best: '+best;
  $('newBest').textContent=nb?'🏆 NEW BEST!':'';$('over').classList.remove('hidden')}
 function press(){if(state!=='play')return;hold=true;if(car.ground){car.vy=-13.5;car.ground=false}}
@@ -45,7 +47,15 @@ addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();state!=='
 addEventListener('keyup',e=>{if(e.code==='Space')hold=false});
 function spikeRow(px,py,w,h){x.fillStyle='#eceff1';x.strokeStyle='#546e7a';x.lineWidth=2;let n=Math.max(3,Math.round(w/18));
  for(let i=0;i<n;i++){let sx=px+i*(w/n);x.beginPath();x.moveTo(sx,py);x.lineTo(sx+w/n/2,py-h);x.lineTo(sx+w/n,py);x.closePath();x.fill();x.stroke()}}
-function drawObs(o){let ry=roadTop();
+function overGap(cx){return obs.some(o=>o.type==='gap'&&cx>o.x+14&&cx<o.x+o.w-14)}
+function drawCeiling(){ // upar kaante — zyada upar ude to OUT
+ x.fillStyle='#1a0000';x.fillRect(0,0,W,20);
+ x.fillStyle='#b71c1c';x.fillRect(0,20,W,6);
+ let off=-(dist%36);x.fillStyle='#eceff1';x.strokeStyle='#546e7a';x.lineWidth=2;
+ for(let px=off-36;px<W+36;px+=36){x.beginPath();x.moveTo(px,26);x.lineTo(px+18,58);x.lineTo(px+36,26);x.closePath();x.fill();x.stroke()}
+ x.fillStyle='#ff5252';x.font='900 13px system-ui';x.textAlign='center';
+ if(state==='play')x.fillText('☠️ UPAR KAANTE — ZYADA UPAR MAT UDO!',W/2,76)}
+function drawObs(o){if(o.type==='gap')return;let ry=roadTop();
  if(o.type==='spikes'||o.type==='double'){x.fillStyle='#263238';x.fillRect(o.x,ry-12,o.w,12);spikeRow(o.x,ry-10,o.w,o.h)}
  else{ // barrier / tall block with stripes + spikes on top
   x.fillStyle='#37474f';x.fillRect(o.x,ry-o.h,o.w,o.h);
@@ -85,12 +95,33 @@ function drawScene(speed){let ry=roadTop();
  x.fillStyle='#ffffff55';for(let i=0;i<5;i++){let cx=((i*280-dist*0.4)%(W+220)+W+220)%(W+220)-110,cy=55+(i*43)%100;x.beginPath();x.ellipse(cx,cy,52,17,0,0,7);x.ellipse(cx+34,cy+5,38,13,0,0,7);x.fill()}
  // street lights (behind road edge)
  for(let i=0;i<W/210+2;i++){let lx=((i*210-dist)%(W+420)+W+420)%(W+420)-210;x.strokeStyle='#263238';x.lineWidth=6;x.beginPath();x.moveTo(lx,ry);x.lineTo(lx,ry-105);x.lineTo(lx+36,ry-105);x.stroke();x.fillStyle='#fff59d';x.shadowColor='#ffd400';x.shadowBlur=18;x.beginPath();x.arc(lx+40,ry-103,8,0,7);x.fill();x.shadowBlur=0}
- // ROAD car chalegi ispar
- let rg=x.createLinearGradient(0,ry,0,H);rg.addColorStop(0,'#455a64');rg.addColorStop(.15,'#263238');rg.addColorStop(1,'#000');x.fillStyle=rg;x.fillRect(0,ry,W,ROAD);
- for(let i=0;i<W/44+2;i++){let kx=((i*44-dist)%(W+88)+W+88)%(W+88)-44;x.fillStyle=i%2?'#e53935':'#fff';x.fillRect(kx,ry,44,11)} // kerb
- x.fillStyle='#eceff1';x.fillRect(0,ry+16,W,4); // edge line — tyre yahin chalega
- for(let lane=0;lane<2;lane++){let ly=ry+58+lane*42;x.fillStyle=lane?'#fff':'#ffd400';for(let i=0;i<W/96+2;i++){let dx=((i*96-dist*1.0)%(W+192)+W+192)%(W+192)-96;x.beginPath();x.roundRect(dx,ly,58,8,4);x.fill()}}
- x.fillStyle='#90a4ae';x.fillRect(0,H-14,W,5)}
+ // ROAD car chalegi ispar — beech me kati hui (GAP), gap me gire to khatam
+ let gaps=obs.filter(o=>o.type==='gap').sort((a,b)=>a.x-b.x);
+ let inGap=px=>gaps.some(o=>px>o.x&&px<o.x+o.w);
+ // pit / khaai gap ke neeche
+ for(let o of gaps){let pg=x.createLinearGradient(0,ry,0,H);pg.addColorStop(0,'#000');pg.addColorStop(1,'#1a0505');
+  x.fillStyle=pg;x.fillRect(o.x,ry,o.w,ROAD);
+  x.fillStyle='#ff1744';x.font='900 15px system-ui';x.textAlign='center';x.fillText('⚠️ GAP ⚠️',o.x+o.w/2,ry+34);
+  // toote hue kinare (jagged broken edges)
+  x.fillStyle='#78909c';x.strokeStyle='#263238';x.lineWidth=2;
+  for(let side of[0,1]){let ex=side?o.x+o.w:o.x,dir=side?-1:1;x.beginPath();x.moveTo(ex,ry);
+   for(let k=1;k<=5;k++)x.lineTo(ex+dir*(k%2?14:3),ry+k*(ROAD/5));
+   x.lineTo(ex,H);x.closePath();x.fill();x.stroke()}
+  // warning stripes kinaro par
+  for(let side of[0,1]){let ex=side?o.x+o.w-8:o.x-22;x.save();x.beginPath();x.rect(ex,ry-16,30,16);x.clip();
+   x.fillStyle='#ffd400';x.fillRect(ex,ry-16,30,16);x.fillStyle='#111';
+   for(let k=-1;k<4;k++){x.save();x.translate(ex+k*14,ry-16);x.rotate(0.6);x.fillRect(0,-8,7,34);x.restore()}x.restore();
+   x.strokeStyle='#111';x.strokeRect(ex,ry-16,30,16)}}
+ let rg=x.createLinearGradient(0,ry,0,H);rg.addColorStop(0,'#455a64');rg.addColorStop(.15,'#263238');rg.addColorStop(1,'#000');
+ let segs=[],cur=0;for(let o of gaps){if(o.x>cur)segs.push([cur,Math.min(o.x,W)]);cur=Math.max(cur,o.x+o.w)}if(cur<W)segs.push([cur,W]);
+ for(let [a,b] of segs){if(b<=a)continue;x.fillStyle=rg;x.fillRect(a,ry,b-a,ROAD);
+  x.fillStyle='#eceff1';x.fillRect(a,ry+16,b-a,4);
+  x.fillStyle='#90a4ae';x.fillRect(a,H-14,b-a,5)}
+ for(let i=0;i<W/44+2;i++){let kx=((i*44-dist)%(W+88)+W+88)%(W+88)-44;if(inGap(kx+22))continue;x.fillStyle=i%2?'#e53935':'#fff';x.fillRect(kx,ry,44,11)} // kerb
+ for(let lane=0;lane<2;lane++){let ly=ry+58+lane*42;x.fillStyle=lane?'#fff':'#ffd400';for(let i=0;i<W/96+2;i++){let dx=((i*96-dist*1.0)%(W+192)+W+192)%(W+192)-96;if(inGap(dx+29))continue;x.beginPath();x.roundRect(dx,ly,58,8,4);x.fill()}}
+ // gap ke paas cracks
+ x.strokeStyle='#000';x.lineWidth=2;for(let o of gaps)for(let side of[0,1]){let ex=side?o.x+o.w:o.x,dir=side?1:-1;
+  x.beginPath();x.moveTo(ex,ry+8);x.lineTo(ex+dir*22,ry+20);x.lineTo(ex+dir*34,ry+14);x.lineTo(ex+dir*52,ry+28);x.stroke()}}
 function frame(){requestAnimationFrame(frame);t++;
  let cols=[['#1a237e','#4a148c'],['#004d40','#1a237e'],['#4a148c','#880e4f'],['#b71c1c','#4a148c'],['#263238','#000'],['#000','#311b92']];
  let c=cols[Math.min(level-1,5)],g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -98,14 +129,18 @@ function frame(){requestAnimationFrame(frame);t++;
  x.fillStyle='#fff';for(let s of stars){let sx=((s.x*W-dist*0.3)%W+W)%W;x.globalAlpha=.7;x.fillRect(sx,s.y*(H-ROAD),s.s,s.s)}x.globalAlpha=1;
  let speed=state==='play'?5.2+level*1.25+(score>15?(score-15)*0.45:0):2.2;
  if(state==='play')dist+=speed; else dist+=1.4;
- drawScene(speed);
+ drawScene(speed);drawCeiling();
  if(state==='play'){
   let nl=lvl();if(nl>level){level=nl;flash='⚡ LEVEL '+level+' — SPEED TEZ!'}
   // physics: road par chalti hai, tap jump, hold fly
-  if(!car.ground){car.vy+=hold?-0.62:0.78;car.vy=Math.max(-11,Math.min(13,car.vy));car.y+=car.vy;
-   if(car.y>=groundY()){car.y=groundY();car.vy=0;car.ground=true;for(let i=0;i<8;i++)dust.push({x:car.x-30+Math.random()*50,y:roadTop()+6,vx:-2-Math.random()*3,vy:-Math.random()*2,r:4+Math.random()*6})}}
+  let gapHere=overGap(car.x);
+  if(car.ground&&gapHere){car.ground=false;car.vy=2.5;flash='🕳️ GAP!'} // road kati hai — car neeche giregi
+  if(!car.ground){let inPit=gapHere&&car.y>groundY()-6;
+   car.vy+=(hold&&!inPit)?-0.62:0.85;car.vy=Math.max(-11,Math.min(15,car.vy));car.y+=car.vy;
+   if(car.y>=groundY()&&!gapHere){car.y=groundY();car.vy=0;car.ground=true;for(let i=0;i<8;i++)dust.push({x:car.x-30+Math.random()*50,y:roadTop()+6,vx:-2-Math.random()*3,vy:-Math.random()*2,r:4+Math.random()*6})}
+   if(gapHere&&car.y>roadTop()+55){lose('gap')}} // gap me gir gayi — khatam, shield bhi nahi bachayega
   else if(hold){car.vy=-6;car.ground=false} // dabaye rakho to udti rahe
-  if(car.y<70){car.y=70;car.vy=Math.max(car.vy,0)}
+  if(state==='play'&&car.y-46<=58){lose('ceiling')} // upar kaanton ko chhua — OUT
   car.rot=car.ground?0:Math.max(-.34,Math.min(.42,car.vy*0.032));
   if(car.ground&&t%5===0)dust.push({x:car.x-52,y:roadTop()+8,vx:-3-Math.random()*2,vy:-Math.random()*1.5,r:3+Math.random()*5});
   score+=0.035+level*0.007;
@@ -116,8 +151,8 @@ function frame(){requestAnimationFrame(frame);t++;
   let spacing=Math.max(215,W*0.52-level*34-(score>20?(score-20)*6:0));
   if(obs.length&&obs[obs.length-1].x<W-spacing)spawn(W+70);
   // collision: car box vs obstacle (road se upar h)
-  for(let o of obs){let top=roadTop()-o.h-(o.type==='barrier'||o.type==='tall'?24:0);
-   if(car.x+44>o.x+6&&car.x-44<o.x+o.w-6&&car.y+34>top){lose();break}}
+  for(let o of obs){if(o.type==='gap')continue;let top=roadTop()-o.h-(o.type==='barrier'||o.type==='tall'?24:0);
+   if(car.x+44>o.x+6&&car.x-44<o.x+o.w-6&&car.y+34>top){lose('hit');break}}
   $('score').textContent=Math.floor(score);
   $('hud').textContent='LEVEL '+level+'  •  🪙 '+coins+(shield?'  •  🛡️ x'+shield:'')+(score>=20?'  •  🔥 IMPOSSIBLE MODE':'');
  }else{car.x=Math.max(90,W*0.24);car.y=groundY();car.rot=0;car.ground=true;$('hud').textContent=''}
